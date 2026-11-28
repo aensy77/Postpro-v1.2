@@ -1,0 +1,28 @@
+{
+  "name": "PostPro Studio",
+  "short_name": "PostPro",
+  "description": "Estudio profesional BBCode, MediaInfo, análisis multimedia local y gestión de temas .Themes y plantillas .Post.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#00f0ff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/",
+      "accept": {
+        "application/x-postpro-template": [".Post", ".post"],
+        "application/x-postpro-theme": [".Themes", ".themes"],
+        "application/x-postpro-plugin": [".psplugin"],
+        "text/x-bbcode": [".bbcode"]
+      }
+    }
+  ]
+}

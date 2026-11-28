@@ -1,0 +1,118 @@
+{
+  "name": "postpro-studio",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=cjs --outfile=server.cjs --define:__BUNDLED_SERVER__=true --external:vite --external:lightningcss --external:@tailwindcss/vite",
+    "electron:dev": "electron .",
+    "icons:win": "node scripts/generate-win-icons.mjs",
+    "dist:win": "npm run icons:win && npm run build && npm run build:server && electron-builder --win",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-server server.js server.cjs release-win",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "express": "^4.21.2",
+    "dotenv": "^17.2.3",
+    "motion": "^12.23.24"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.aensy77.postprostudio",
+    "productName": "PostPro Studio",
+    "directories": {
+      "output": "release-win",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "server.cjs",
+      "electron-main.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build",
+        "to": "icons",
+        "filter": [
+          "*.ico",
+          "icon.png"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "fileAssociations": [
+      {
+        "ext": "Post",
+        "name": "PostPro BBCode Template",
+        "description": "Plantilla BBCode firmada de PostPro Studio",
+        "mimeType": "application/x-postpro-template",
+        "role": "Editor",
+        "icon": "build/file-post.ico"
+      },
+      {
+        "ext": "Themes",
+        "name": "PostPro Theme Package",
+        "description": "Paquete visual de tema firmado de PostPro Studio",
+        "mimeType": "application/x-postpro-theme",
+        "role": "Editor",
+        "icon": "build/file-themes.ico"
+      },
+      {
+        "ext": "psplugin",
+        "name": "PostPro Studio Plugin",
+        "description": "Extensión funcional de PostPro Studio",
+        "mimeType": "application/x-postpro-plugin",
+        "role": "Editor",
+        "icon": "build/file-psplugin.ico"
+      },
+      {
+        "ext": "bbcode",
+        "name": "PostPro BBCode Document",
+        "description": "Documento de trabajo BBCode de PostPro Studio",
+        "mimeType": "text/x-bbcode",
+        "role": "Editor",
+        "icon": "build/file-bbcode.ico"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/installerIcon.ico",
+      "uninstallerIcon": "build/uninstallerIcon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "include": "build/installer.nsh"
+    }
+  }
+}
